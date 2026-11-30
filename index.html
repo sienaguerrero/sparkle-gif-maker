@@ -57,7 +57,7 @@ fieldset{border:2px solid var(--line);border-radius:14px;margin:0 0 16px;padding
 legend{padding:3px 12px;border-radius:999px;background:linear-gradient(#fff,#ffd3ec 50%,#ffb6df 51%,#ffe4f3);border:1px solid #f39ccc;font:12px/1.2 "Silkscreen",monospace;color:#8a1461;letter-spacing:.5px}
 .field{margin:10px 0 0;min-width:0}
 .field>label,.lbl{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:bold;color:var(--ink-soft);margin:0 0 5px;letter-spacing:.3px}
-.field>label small{font-weight:normal}
+.field>label small,.lbl small{font-weight:normal}
 output{font-weight:normal;color:var(--hot)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;align-items:end}
@@ -148,19 +148,21 @@ textarea:focus,input:focus-visible,select:focus-visible{outline:3px solid #b79bf
         </div>
         <div class="field"><span class="lbl" id="l-font">font</span><div class="chips" data-group="font" role="group" aria-labelledby="l-font"></div></div>
         <div class="field"><span class="lbl" id="l-fill">fill</span><div class="chips" data-group="fill" role="group" aria-labelledby="l-fill"></div></div>
-        <div class="field"><span class="lbl" id="l-glitter">glitter</span><div class="chips" data-group="glitter" role="group" aria-labelledby="l-glitter"></div></div>
-        <div class="row">
-          <div class="field"><label for="scale">text size <output id="o-scale"></output></label><input type="range" id="scale" data-k="scale" min="30" max="100" step="1"></div>
-          <div class="field"><label for="grain">glitter grain <output id="o-grain"></output></label><input type="range" id="grain" data-k="grain" min="1" max="4" step="1"></div>
-        </div>
-        <div class="row" id="f-density">
-          <div class="field"><label for="density">noise density <output id="o-density"></output></label><input type="range" id="density" data-k="density" min="10" max="90" step="5"></div>
-        </div>
+        <div class="field"><label for="scale">text size <output id="o-scale"></output></label><input type="range" id="scale" data-k="scale" min="30" max="100" step="1"></div>
         <div class="row">
           <div class="field"><label for="outline">outline <output id="o-outline"></output></label><input type="range" id="outline" data-k="outline" min="0" max="10" step="1"></div>
           <div class="field"><label for="outlineColor">outline color</label><input type="color" id="outlineColor" data-k="outlineColor"></div>
         </div>
         <div class="field"><span class="lbl" id="l-effect">effect</span><div class="chips" data-group="effect" role="group" aria-labelledby="l-effect"></div></div>
+      </fieldset>
+
+      <fieldset id="f-glitter">
+        <legend>✧ glitter ✧</legend>
+        <div class="field"><span class="lbl" id="l-glitter">glitter style <small>text, background + border</small></span><div class="chips" data-group="glitter" role="group" aria-labelledby="l-glitter"></div></div>
+        <div class="row">
+          <div class="field"><label for="grain">glitter grain <output id="o-grain"></output></label><input type="range" id="grain" data-k="grain" min="1" max="4" step="1"></div>
+          <div class="field" id="f-density"><label for="density">noise density <output id="o-density"></output></label><input type="range" id="density" data-k="density" min="10" max="90" step="5"></div>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -327,16 +329,23 @@ function cells(name, seed) {
     const rnd = mulberry32(seed);
     const g = S.grain, cw = Math.ceil(S.w / g), ch = Math.ceil(S.h / g), n = cw * ch;
     const phase = new Float32Array(n), speed = new Uint8Array(n), base = new Float32Array(n), flash = new Uint8Array(n);
-    const noise = new Uint8Array(n * NOISE_FIELDS);
     for (let i = 0; i < n; i++) {
       phase[i] = rnd();
       speed[i] = 1 + (rnd() * 3 | 0);
       base[i] = rnd();
       flash[i] = rnd() < 0.07 ? 1 : 0;
     }
-    for (let i = 0; i < noise.length; i++) noise[i] = rnd() * 256;
-    return { g, cw, ch, n, phase, speed, base, flash, noise };
+    return { g, cw, ch, n, seed, phase, speed, base, flash, noise: null };
   });
+}
+
+function cellNoise(c) {
+  if (!c.noise) {
+    const rnd = mulberry32(~c.seed);
+    c.noise = new Uint8Array(c.n * NOISE_FIELDS);
+    for (let i = 0; i < c.noise.length; i++) c.noise[i] = rnd() * 256;
+  }
+  return c.noise;
 }
 
 function noiseField(frame, frames) {
@@ -348,14 +357,14 @@ function noiseField(frame, frames) {
 function paintGlitter(img, c, f, t) {
   const d = img.data, W = img.width, H = img.height, { g, cw, ch } = c;
   const [dr, dg, db] = f.d, [lr, lg, lb] = f.l;
-  const rainbow = f.kind === 'rainbow', noisy = S.glitter === 'noise';
+  const rainbow = f.kind === 'rainbow', noisy = S.glitter === 'noise', noise = noisy ? cellNoise(c) : null;
   const field = noiseField(Math.round(t * S.frames), S.frames) * c.n, dark = 1 - S.density / 100;
   for (let cy = 0; cy < ch; cy++) {
     for (let cx = 0; cx < cw; cx++) {
       const i = cy * cw + cx;
       let v, white;
       if (noisy) {
-        const u = c.noise[field + i] / 255;
+        const u = noise[field + i] / 255;
         if (u < dark) {
           v = 0.12 + 0.33 * u / dark;
           white = false;
@@ -401,10 +410,12 @@ function shine(ctx, t, box) {
   ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 
+const isGlitter = key => ['glitter', 'rainbow'].includes(FILLS[key]?.kind);
+
 function paintFill(cv, key, cellSet, t, box) {
   const ctx = cv.getContext('2d'), f = FILLS[key];
   ctx.globalCompositeOperation = 'source-over';
-  if (f.kind === 'glitter' || f.kind === 'rainbow') {
+  if (isGlitter(key)) {
     const img = imageData(cv);
     paintGlitter(img, cellSet, f, t);
     ctx.putImageData(img, 0, 0);
@@ -935,8 +946,13 @@ function updateOutputs() {
   $('#matchPhoto').disabled = !photo;
 }
 
+function usesGlitter() {
+  return isGlitter(S.fill) || isGlitter(S.border) || (S.bg === 'glitter' && isGlitter(S.bgFill));
+}
+
 function showRows() {
   $$('[data-show]').forEach(el => { el.hidden = !el.dataset.show.split(' ').includes(S.bg); });
+  $('#f-glitter').hidden = !usesGlitter();
   $('#f-density').hidden = S.glitter !== 'noise';
 }
 
@@ -963,7 +979,7 @@ function loadFont(name) {
 
 function onChange(k) {
   if (k === 'font') loadFont(S.font);
-  if (k === 'bg' || k === 'glitter') showRows();
+  showRows();
   if (k === 'w' || k === 'h') $('#preset').value = matchPreset();
   updateOutputs();
   syncSize();

@@ -7,7 +7,7 @@ Type some text, pick a font and a glitter fill, scatter twinkles over it, and sa
 ## What it does
 
 - Glitter fills in nine colors, plus rainbow glitter, chrome with a moving shine, and holographic.
-- Two kinds of glitter: twinkle, where every flake fades on its own wave, and noise, the old Photoshop trick of a fresh Add Noise field every frame so the specks jump. A density slider sets how much of the noise fill is light.
+- Two kinds of glitter: twinkle, where every flake fades on its own wave, and noise, the old Photoshop trick of cycling three Add Noise fields so the specks jump every frame. The setting applies to glitter text, backgrounds, and borders. A density slider sets how much of the noise fill is light.
 - Twelve fonts, an outline, and a shadow, 3D extrude, or neon glow effect.
 - Sparkles (twinkle, burst, star, heart, pixel, or a mix) scattered at random, only on the text, or wherever you click.
 - Backgrounds: see-through, solid color, gradient, glitter, starry night, or your own photo.
