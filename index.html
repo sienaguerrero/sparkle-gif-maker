@@ -339,11 +339,17 @@ function cells(name, seed) {
   });
 }
 
+function noiseField(frame, frames) {
+  const field = frame % NOISE_FIELDS;
+  const matchesFirst = frame === frames - 1 && field === 0;
+  return matchesFirst ? 1 : field;
+}
+
 function paintGlitter(img, c, f, t) {
   const d = img.data, W = img.width, H = img.height, { g, cw, ch } = c;
   const [dr, dg, db] = f.d, [lr, lg, lb] = f.l;
   const rainbow = f.kind === 'rainbow', noisy = S.glitter === 'noise';
-  const field = (Math.round(t * S.frames) % NOISE_FIELDS) * c.n, dark = 1 - S.density / 100;
+  const field = noiseField(Math.round(t * S.frames), S.frames) * c.n, dark = 1 - S.density / 100;
   for (let cy = 0; cy < ch; cy++) {
     for (let cx = 0; cx < cw; cx++) {
       const i = cy * cw + cx;
