@@ -15,7 +15,7 @@ Type some text, pick a font and a glitter fill, scatter twinkles over it, and sa
 
 ## Run it locally
 
-It is one HTML file with no build step. Open it in a browser:
+There is no build step. Open it in a browser:
 
 ```bash
 open index.html
@@ -23,10 +23,34 @@ open index.html
 
 Fonts come from Google Fonts, so they need a network connection. Everything else works offline.
 
+## Layout
+
+```
+index.html            the page, plus the stylesheet link and one script tag per file below
+style.css
+js/
+  helpers.js          $, clamp, color helpers, seeded random
+  settings.js         fonts, fills, gradients, size presets, sparkle shapes, the settings object S
+  draw/
+    glitter.js        glitter and noise fields, the chrome shine, filling a shape
+    text.js           text layout, the text mask, outline and effects
+    background.js     backgrounds and the border
+    sparkles.js       placing sparkles and drawing each shape
+    render.js         draws one frame
+  gif.js              byte writer, LZW compression, median-cut palette, the GIF89a encoder
+  ui/
+    controls.js       the preview loop, the settings controls, surprise me
+    photo.js          picking or dropping a photo
+    save.js           making the GIF and the download link
+    start.js          the cursor trail and the first draw
+```
+
+The scripts are plain `<script src>` tags, not modules, because browsers block modules on a page opened straight from disk. Every file shares one set of top-level names, and a file can only use, at load time, what an earlier tag declared. Keep new files in that order in `index.html`.
+
 ## How the GIF gets made
 
 The page draws every frame to a canvas, builds one 256-color palette shared by all frames using median cut, and writes the GIF89a file itself, LZW compression included. No GIF library is involved. The animation loops without a jump because every glitter flake and sparkle follows a sine wave that completes a whole number of cycles per loop. Noise glitter cycles three random fields instead, so every frame change is a jump and the loop point is no different from any other.
 
 ## Deploys
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
+Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. It copies `index.html`, `style.css` and `js/`, so a new top-level file or folder needs adding there too.
