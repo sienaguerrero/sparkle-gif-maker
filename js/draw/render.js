@@ -12,4 +12,5 @@ function render(ctx, t) {
   drawBorder(ctx, t);
   for (const s of sparkles()) drawSparkle(ctx, s, t);
   for (const s of stuck) drawSparkle(ctx, s, t);
+  halftone(ctx, t);
 }
