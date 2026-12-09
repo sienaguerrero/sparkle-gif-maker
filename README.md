@@ -22,13 +22,14 @@ There is no build step. Open it in a browser:
 open index.html
 ```
 
-Fonts come from Google Fonts, so they need a network connection. Everything else works offline.
+The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. They are the Latin subsets from Google Fonts, each under the SIL Open Font License.
 
 ## Layout
 
 ```
 index.html            the page, plus the stylesheet link and one script tag per file below
-style.css
+style.css             the styles, plus one @font-face rule per file in fonts/
+fonts/                the ten web fonts as woff2
 js/
   helpers.js          $, clamp, color helpers, seeded random
   settings.js         fonts, fills, gradients, size presets, sparkle shapes, the settings object S
@@ -55,4 +56,4 @@ The page draws every frame to a canvas, builds one 256-color palette shared by a
 
 ## Deploys
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. It copies `index.html`, `style.css` and `js/`, so a new top-level file or folder needs adding there too.
+Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`. It copies `index.html`, `style.css`, `js/` and `fonts/`, so a new top-level file or folder needs adding there too.
