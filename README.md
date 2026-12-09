@@ -22,7 +22,7 @@ There is no build step. Open it in a browser:
 open index.html
 ```
 
-The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. They are the Latin subsets from Google Fonts. Chewy (Copyright (c) 2010 by Font Diner, Inc DBA Sideshow) is under the Apache License 2.0, and the other nine are under the SIL Open Font License 1.1. Each font's license text sits beside its file in `fonts/`.
+The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. Audiowide, Lobster, Monoton and Press Start 2P reserve their names under their license, so those four are the complete fonts from the google/fonts repository with nothing changed but WOFF2 compression. The other six are the Latin subsets Google Fonts serves. Chewy (Copyright (c) 2010 by Font Diner, Inc DBA Sideshow) is under the Apache License 2.0, and the other nine are under the SIL Open Font License 1.1. Each font's license text sits beside its file in `fonts/`.
 
 ## Layout
 
