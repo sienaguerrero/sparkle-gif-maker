@@ -22,14 +22,14 @@ There is no build step. Open it in a browser:
 open index.html
 ```
 
-The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. They are the Latin subsets from Google Fonts, each under the SIL Open Font License.
+The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. They are the Latin subsets from Google Fonts. Chewy (Copyright (c) 2010 by Font Diner, Inc DBA Sideshow) is under the Apache License 2.0, and the other nine are under the SIL Open Font License 1.1. Each font's license text sits beside its file in `fonts/`.
 
 ## Layout
 
 ```
 index.html            the page, plus the stylesheet link and one script tag per file below
 style.css             the styles, plus one @font-face rule per file in fonts/
-fonts/                the ten web fonts as woff2
+fonts/                the ten web fonts as woff2, each with its license text
 js/
   helpers.js          $, clamp, color helpers, seeded random
   settings.js         fonts, fills, gradients, size presets, sparkle shapes, the settings object S
