@@ -47,6 +47,7 @@ const S = {
   text: 'xoxo', font: 'Pacifico', fill: 'pink', glitter: 'twinkle', density: 40, scale: 90, grain: 2, outline: 4, outlineColor: '#ffffff', effect: 'glow',
   shape: 'twinkle', sColor: 'white', amount: 18, sSize: 30, where: 'all',
   bg: 'stars', bgColor: '#ffe1f2', gradient: 'bubblegum', bgFill: 'purple', fit: 'cover', border: 'none',
+  halftone: 'off', htDot: 6, htMix: 55,
   w: 400, h: 200, frames: 12, delay: 90, seed: 20021,
 };
 
