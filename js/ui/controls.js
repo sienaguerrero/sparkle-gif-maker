@@ -30,6 +30,7 @@ function syncSize() {
 
 const FMT = {
   scale: v => v + '%', grain: v => v + 'px', density: v => v + '%', outline: v => v ? v + 'px' : 'off',
+  htDot: v => v + 'px', htMix: v => v + '%',
   amount: v => v, sSize: v => v + 'px', frames: v => v, delay: v => v + 'ms',
 };
 function updateOutputs() {
@@ -48,6 +49,7 @@ function showRows() {
   $$('[data-show]').forEach(el => { el.hidden = !el.dataset.show.split(' ').includes(S.bg); });
   $('#f-glitter').hidden = !usesGlitter();
   $('#f-density').hidden = S.glitter !== 'noise';
+  $('#f-dots').hidden = S.halftone === 'off';
 }
 
 function matchPreset() {
@@ -125,6 +127,7 @@ const fillItems = Object.entries(FILLS).map(([v, f]) => ({ v, label: f.label, sw
 chips('font', FONTS.map(([v, px]) => ({ v, label: v, style: `font-family:${fontCss(v).replace(/"/g, "'")};font-size:${px}px` })));
 chips('fill', fillItems);
 chips('glitter', [['twinkle', '✦ twinkle'], ['noise', '▦ noise']].map(([v, label]) => ({ v, label })));
+chips('halftone', [['off', 'off'], ['still', '● still'], ['drift', '⇲ drift'], ['pulse', '◉ pulse']].map(([v, label]) => ({ v, label })));
 chips('effect', [['none', 'none'], ['shadow', 'shadow'], ['3d', '3D'], ['glow', 'glow']].map(([v, label]) => ({ v, label })));
 chips('shape', [['twinkle', '✦ twinkle'], ['burst', '✷ burst'], ['star', '★ star'], ['heart', '♥ heart'], ['pixel', '✚ pixel'], ['mix', '✺ mix']].map(([v, label]) => ({ v, label })));
 chips('sColor', [['white', 'white'], ['match', 'match fill'], ['rainbow', 'rainbow'], ['gold', 'gold'], ['pink', 'hot pink']].map(([v, label]) => ({ v, label })));
@@ -192,6 +195,7 @@ $('#surprise').addEventListener('click', () => {
   S.fill = pick(fills);
   S.glitter = pick(['twinkle', 'twinkle', 'noise']);
   S.density = pick([25, 40, 40, 60]);
+  S.halftone = Math.random() < 0.2 ? pick(['still', 'drift', 'pulse']) : 'off';
   S.effect = pick(['none', 'shadow', '3d', 'glow', 'glow']);
   S.outlineColor = pick(['#ffffff', '#ffffff', '#000000', '#ff2d95', '#6a2cff', '#00b7ff', '#ffe600']);
   S.shape = pick([...SHAPES, 'mix']);

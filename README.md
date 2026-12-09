@@ -8,6 +8,7 @@ Type some text, pick a font and a glitter fill, scatter twinkles over it, and sa
 
 - Glitter fills in nine colors, plus rainbow glitter, chrome with a moving shine, and holographic.
 - Two kinds of glitter: twinkle, where every flake fades on its own wave, and noise, the old Photoshop trick of cycling three Add Noise fields so the specks jump every frame. The setting applies to glitter text, backgrounds, and borders. A density slider sets how much of the noise fill is light.
+- A CMYK halftone dot screen over the whole picture, still or animated: drift slides the dots one cell per loop, pulse grows and shrinks them. Sliders set dot size and strength.
 - Twelve fonts, an outline, and a shadow, 3D extrude, or neon glow effect.
 - Sparkles (twinkle, burst, star, heart, pixel, or a mix) scattered at random, only on the text, or wherever you click.
 - Backgrounds: see-through, solid color, gradient, glitter, starry night, or your own photo.
@@ -36,6 +37,7 @@ js/
     text.js           text layout, the text mask, outline and effects
     background.js     backgrounds and the border
     sparkles.js       placing sparkles and drawing each shape
+    halftone.js       the CMYK dot screen laid over a finished frame
     render.js         draws one frame
   gif.js              byte writer, LZW compression, median-cut palette, the GIF89a encoder
   ui/
@@ -49,7 +51,7 @@ The scripts are plain `<script src>` tags, not modules, because browsers block m
 
 ## How the GIF gets made
 
-The page draws every frame to a canvas, builds one 256-color palette shared by all frames using median cut, and writes the GIF89a file itself, LZW compression included. No GIF library is involved. The animation loops without a jump because every glitter flake and sparkle follows a sine wave that completes a whole number of cycles per loop. Noise glitter cycles three random fields instead, so every frame change is a jump and the loop point is no different from any other.
+The page draws every frame to a canvas, builds one 256-color palette shared by all frames using median cut, and writes the GIF89a file itself, LZW compression included. No GIF library is involved. The animation loops without a jump because every glitter flake and sparkle follows a sine wave that completes a whole number of cycles per loop. Noise glitter cycles three random fields instead, so every frame change is a jump and the loop point is no different from any other. Halftone drift moves the dot grid exactly one cell per loop, and pulse sizes the dots on one sine wave, so both land back where they started.
 
 ## Deploys
 

@@ -70,6 +70,15 @@
       </fieldset>
 
       <fieldset>
+        <legend>✧ halftone ✧</legend>
+        <div class="field"><span class="lbl" id="l-halftone">dots <small>over the whole picture</small></span><div class="chips" data-group="halftone" role="group" aria-labelledby="l-halftone"></div></div>
+        <div class="row" id="f-dots">
+          <div class="field"><label for="htDot">dot size <output id="o-htDot"></output></label><input type="range" id="htDot" data-k="htDot" min="3" max="14" step="1"></div>
+          <div class="field"><label for="htMix">strength <output id="o-htMix"></output></label><input type="range" id="htMix" data-k="htMix" min="20" max="100" step="5"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
         <legend>✧ sparkles ✧</legend>
         <div class="field"><span class="lbl" id="l-shape">shape</span><div class="chips" data-group="shape" role="group" aria-labelledby="l-shape"></div></div>
         <div class="field"><span class="lbl" id="l-scolor">color</span><div class="chips" data-group="sColor" role="group" aria-labelledby="l-scolor"></div></div>
@@ -127,6 +136,7 @@
 <script src="js/draw/text.js"></script>
 <script src="js/draw/background.js"></script>
 <script src="js/draw/sparkles.js"></script>
+<script src="js/draw/halftone.js"></script>
 <script src="js/draw/render.js"></script>
 <script src="js/gif.js"></script>
 <script src="js/ui/controls.js"></script>
