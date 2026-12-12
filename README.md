@@ -22,6 +22,12 @@ There is no build step. Open it in a browser:
 open index.html
 ```
 
+To have the page update each time you save HTML, CSS or JavaScript, use Vite instead. It needs Node, and a connection the first time; after that, add `--offline` after `npx` to run it without one.
+
+```bash
+npx vite@8 . --port 4245
+```
+
 The ten web fonts are woff2 files in `fonts/`, loaded by `style.css`, so the whole page works offline. Audiowide, Lobster, Monoton and Press Start 2P reserve their names under their license, so those four are the complete fonts from the google/fonts repository with nothing changed but WOFF2 compression. The other six are the Latin subsets Google Fonts serves. Chewy (Copyright (c) 2010 by Font Diner, Inc DBA Sideshow) is under the Apache License 2.0, and the other nine are under the SIL Open Font License 1.1. Each font's license text sits beside its file in `fonts/`.
 
 ## Layout
