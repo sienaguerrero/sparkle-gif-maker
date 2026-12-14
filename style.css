@@ -99,6 +99,14 @@ textarea:focus,input:focus-visible,select:focus-visible{outline:3px solid #b79bf
   .row3{grid-template-columns:1fr 1fr}
   .row3 .field:first-child{grid-column:1/-1}
 }
+@media (max-width:600px),(pointer:coarse){
+  input[type=number],select{font-size:16px}
+  input[type=color]{height:42px}
+  input[type=range]{height:32px;margin:0}
+  .chips{gap:8px}
+  .chip{min-height:38px;padding:8px 13px}
+  .btn{min-height:42px}
+}
 @media (prefers-reduced-motion:reduce){
   .marquee span{animation:none;padding-left:16px}
   .tw{animation:none}
