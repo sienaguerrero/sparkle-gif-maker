@@ -80,6 +80,7 @@ textarea:focus,input:focus-visible,select:focus-visible{outline:3px solid #b79bf
 .btn.small{padding:7px 13px;font-size:12px}
 .btn.big{font-size:17px;padding:13px 26px}
 .btn:disabled{opacity:.55;cursor:default;filter:none;transform:none}
+.chip:disabled{opacity:.55;cursor:default;border-color:#cdbdf0}
 .btn:focus-visible,.chip:focus-visible{outline:3px solid #7c5cff;outline-offset:2px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .foot{text-align:center;font-size:12px;line-height:1.8;color:var(--ink-soft);padding:4px 16px 30px}
