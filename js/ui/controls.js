@@ -35,6 +35,7 @@ const FMT = {
 };
 function updateOutputs() {
   for (const k in FMT) { const o = $('#o-' + k); if (o) o.textContent = FMT[k](S[k]); }
+  $('#undoStick').disabled = !stuck.length;
   const u = $('#unstick');
   u.disabled = !stuck.length;
   u.textContent = stuck.length ? `unstick all (${stuck.length})` : 'unstick all';
@@ -181,6 +182,7 @@ view.addEventListener('click', e => {
   draw();
 });
 
+$('#undoStick').addEventListener('click', () => { stuck.pop(); updateOutputs(); draw(); });
 $('#unstick').addEventListener('click', () => { stuck = []; updateOutputs(); draw(); });
 $('#shuffle').addEventListener('click', () => { S.seed = Math.random() * 1e9 | 0; draw(); });
 $('#pause').addEventListener('click', e => {
